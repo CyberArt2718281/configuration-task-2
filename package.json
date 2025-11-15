@@ -1,0 +1,16 @@
+{
+  "name": "dependency-graph-visualizer",
+  "version": "1.0.0",
+  "description": "Инструмент визуализации графа зависимостей для npm-пакетов",
+  "main": "src/index.js",
+  "type": "module",
+  "bin": {
+    "depgraph": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "keywords": ["dependencies", "graph", "visualization", "npm"],
+  "author": "",
+  "license": "MIT"
+}
