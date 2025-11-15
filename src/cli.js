@@ -11,7 +11,8 @@ export function parseArguments(args) {
         outputImage: 'graph.png',
         asciiTree: false,
         maxDepth: Infinity,
-        filterSubstring: null
+        filterSubstring: null,
+        loadOrder: false
     };
 
     for (let i = 0; i < args.length; i++) {
@@ -96,6 +97,11 @@ export function parseArguments(args) {
                 i++;
                 break;
 
+            case '--load-order':
+            case '-l':
+                config.loadOrder = true;
+                break;
+
             case '--help':
             case '-h':
                 printHelp();
@@ -132,6 +138,7 @@ function printHelp() {
   -a, --ascii                  Режим вывода ASCII-дерева зависимостей
   -d, --depth <number>         Максимальная глубина анализа (по умолчанию: бесконечность)
   -f, --filter <substring>     Подстрока для фильтрации пакетов
+  -l, --load-order             Вывести порядок загрузки зависимостей
   -h, --help                   Показать эту справку
 
 Примеры:

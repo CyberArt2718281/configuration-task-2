@@ -116,5 +116,94 @@ export class DependencyAnalyzer {
         }
 
         console.log(`\n=========================\n`);
+
+        // Если запрошен порядок загрузки
+        if (this.config.loadOrder) {
+            this.printLoadOrder();
+        }
+    }
+
+    /**
+     * Вывод порядка загрузки зависимостей (топологическая сортировка)
+     */
+    printLoadOrder() {
+        console.log(`\n=== Порядок загрузки зависимостей ===\n`);
+        
+        if (this.cycleDetected) {
+            console.log('⚠ Внимание: из-за циклических зависимостей порядок загрузки может быть неполным\n');
+        }
+
+        // Топологическая сортировка
+        const loadOrder = this.topologicalSort();
+        
+        console.log('Пакеты должны загружаться в следующем порядке:\n');
+        
+        loadOrder.forEach((pkg, index) => {
+            const data = this.graph.get(pkg);
+            console.log(`${index + 1}. ${pkg}@${data.version}`);
+        });
+
+        console.log(`\n=====================================\n`);
+    }
+
+    /**
+     * Топологическая сортировка графа зависимостей
+     * Возвращает порядок, в котором пакеты должны быть загружены
+     */
+    topologicalSort() {
+        const inDegree = new Map();
+        const adjList = new Map();
+        
+        // Инициализация
+        for (const [pkg] of this.graph) {
+            inDegree.set(pkg, 0);
+            adjList.set(pkg, []);
+        }
+
+        // Построение графа и подсчет входящих ребер
+        for (const [pkg, data] of this.graph) {
+            for (const dep of Object.keys(data.dependencies)) {
+                if (this.graph.has(dep)) {
+                    adjList.get(dep).push(pkg);
+                    inDegree.set(pkg, inDegree.get(pkg) + 1);
+                }
+            }
+        }
+
+        // Алгоритм Кана для топологической сортировки
+        const queue = [];
+        const result = [];
+
+        // Добавляем все узлы без входящих ребер
+        for (const [pkg, degree] of inDegree) {
+            if (degree === 0) {
+                queue.push(pkg);
+            }
+        }
+
+        while (queue.length > 0) {
+            const current = queue.shift();
+            result.push(current);
+
+            // Уменьшаем степень для всех соседей
+            for (const neighbor of adjList.get(current)) {
+                inDegree.set(neighbor, inDegree.get(neighbor) - 1);
+                if (inDegree.get(neighbor) === 0) {
+                    queue.push(neighbor);
+                }
+            }
+        }
+
+        // Если не все узлы обработаны, значит есть цикл
+        if (result.length < this.graph.size) {
+            // Добавляем оставшиеся узлы
+            for (const [pkg] of this.graph) {
+                if (!result.includes(pkg)) {
+                    result.push(pkg);
+                }
+            }
+        }
+
+        return result;
     }
 }
