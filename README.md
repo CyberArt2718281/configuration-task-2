@@ -99,3 +99,7 @@ node src/index.js --package axios --depth 3 --filter test
 ## Лицензия
 
 MIT
+## Визуализация
+
+<img width="1741" height="305" alt="image" src="https://github.com/user-attachments/assets/98513bc2-83b5-449e-b09d-3af6d4a964f1" />
+
