@@ -1,50 +1,50 @@
 {
-  "A": {
-    "version": "1.0.0",
-    "dependencies": {
-      "B": "1.0.0",
-      "C": "1.0.0",
-      "D": "1.0.0"
-    }
-  },
-  "B": {
-    "version": "1.0.0",
-    "dependencies": {
-      "E": "1.0.0",
-      "F": "1.0.0"
-    }
-  },
-  "C": {
-    "version": "1.0.0",
-    "dependencies": {
-      "G": "1.0.0",
-      "test-pkg": "1.0.0"
-    }
-  },
-  "D": {
-    "version": "1.0.0",
-    "dependencies": {
-      "testing": "1.0.0"
-    }
-  },
-  "E": {
-    "version": "1.0.0",
-    "dependencies": {}
-  },
-  "F": {
-    "version": "1.0.0",
-    "dependencies": {}
-  },
-  "G": {
-    "version": "1.0.0",
-    "dependencies": {}
-  },
-  "test-pkg": {
-    "version": "1.0.0",
-    "dependencies": {}
-  },
-  "testing": {
-    "version": "1.0.0",
-    "dependencies": {}
-  }
+	"A": {
+		"version": "1.0.0",
+		"dependencies": {
+			"B": "1.0.0",
+			"C": "1.0.0",
+			"D": "1.0.0"
+		}
+	},
+	"B": {
+		"version": "1.0.0",
+		"dependencies": {
+			"E": "1.0.0",
+			"F": "1.0.0"
+		}
+	},
+	"C": {
+		"version": "1.0.0",
+		"dependencies": {
+			"G": "1.0.0",
+			"test-pkg": "1.0.0"
+		}
+	},
+	"D": {
+		"version": "1.0.0",
+		"dependencies": {
+			"testing": "1.0.0"
+		}
+	},
+	"E": {
+		"version": "1.0.0",
+		"dependencies": {}
+	},
+	"F": {
+		"version": "1.0.0",
+		"dependencies": {}
+	},
+	"G": {
+		"version": "1.0.0",
+		"dependencies": {}
+	},
+	"test-pkg": {
+		"version": "1.0.0",
+		"dependencies": {}
+	},
+	"testing": {
+		"version": "1.0.0",
+		"dependencies": {}
+	}
 }

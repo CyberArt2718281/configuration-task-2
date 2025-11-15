@@ -12,6 +12,27 @@
 - Фильтрация пакетов по подстроке
 - Ограничение глубины анализа
 
+## Быстрый старт
+
+### Демонстрация работы
+
+Для быстрой демонстрации запустите один из bat-файлов:
+
+```bash
+# Быстрая демонстрация основных возможностей
+demo-quick.bat
+
+# Полная демонстрация всех этапов
+demo-all.bat
+
+# Демонстрация отдельных этапов
+demo-stage1.bat  # Этап 1: CLI и конфигурация
+demo-stage2.bat  # Этап 2: Сбор данных
+demo-stage3.bat  # Этап 3: Построение графа
+demo-stage4.bat  # Этап 4: Порядок загрузки
+demo-stage5.bat  # Этап 5: Визуализация
+```
+
 ## Установка
 
 ```bash
@@ -27,21 +48,25 @@ node src/index.js --package <имя_пакета> [опции]
 ### Примеры
 
 Анализ пакета express:
+
 ```bash
 node src/index.js --package express --version 4.18.0
 ```
 
 С выводом ASCII-дерева и ограничением глубины:
+
 ```bash
 node src/index.js -p lodash -v latest -a -d 2
 ```
 
 Тестовый режим:
+
 ```bash
 node src/index.js -p A -t -r test-repo.json
 ```
 
 С фильтрацией пакетов:
+
 ```bash
 node src/index.js --package axios --depth 3 --filter test
 ```

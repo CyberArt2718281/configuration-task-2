@@ -3,126 +3,132 @@
  */
 
 export function parseArguments(args) {
-    const config = {
-        packageName: null,
-        repositoryUrl: 'https://registry.npmjs.org',
-        testMode: false,
-        version: 'latest',
-        outputImage: 'graph.png',
-        asciiTree: false,
-        maxDepth: Infinity,
-        filterSubstring: null,
-        loadOrder: false
-    };
+	const config = {
+		packageName: null,
+		repositoryUrl: 'https://registry.npmjs.org',
+		testMode: false,
+		version: 'latest',
+		outputImage: 'graph.png',
+		asciiTree: false,
+		maxDepth: Infinity,
+		filterSubstring: null,
+		loadOrder: false,
+	}
 
-    for (let i = 0; i < args.length; i++) {
-        const arg = args[i];
-        const nextArg = args[i + 1];
+	for (let i = 0; i < args.length; i++) {
+		const arg = args[i]
+		const nextArg = args[i + 1]
 
-        switch (arg) {
-            case '--package':
-            case '-p':
-                if (!nextArg || nextArg.startsWith('--')) {
-                    throw new Error('Не указано имя пакета после --package');
-                }
-                if (!/^[@a-z0-9\-_.\/]+$/i.test(nextArg)) {
-                    throw new Error(`Недопустимое имя пакета: ${nextArg}`);
-                }
-                config.packageName = nextArg;
-                i++;
-                break;
+		switch (arg) {
+			case '--package':
+			case '-p':
+				if (!nextArg || nextArg.startsWith('--')) {
+					throw new Error('Не указано имя пакета после --package')
+				}
+				if (!/^[@a-z0-9\-_.\/]+$/i.test(nextArg)) {
+					throw new Error(`Недопустимое имя пакета: ${nextArg}`)
+				}
+				config.packageName = nextArg
+				i++
+				break
 
-            case '--repo':
-            case '-r':
-                if (!nextArg || nextArg.startsWith('--')) {
-                    throw new Error('Не указан URL репозитория или путь к файлу после --repo');
-                }
-                config.repositoryUrl = nextArg;
-                i++;
-                break;
+			case '--repo':
+			case '-r':
+				if (!nextArg || nextArg.startsWith('--')) {
+					throw new Error(
+						'Не указан URL репозитория или путь к файлу после --repo'
+					)
+				}
+				config.repositoryUrl = nextArg
+				i++
+				break
 
-            case '--test-mode':
-            case '-t':
-                config.testMode = true;
-                break;
+			case '--test-mode':
+			case '-t':
+				config.testMode = true
+				break
 
-            case '--pkg-version':
-            case '-V':
-                if (!nextArg || nextArg.startsWith('--')) {
-                    throw new Error('Не указана версия пакета после --pkg-version');
-                }
-                if (!/^(\d+\.\d+\.\d+|latest|\^[\d.]+|~[\d.]+|\*|[\d.x]+)$/i.test(nextArg)) {
-                    throw new Error(`Недопустимый формат версии: ${nextArg}`);
-                }
-                config.version = nextArg;
-                i++;
-                break;
+			case '--pkg-version':
+			case '-V':
+				if (!nextArg || nextArg.startsWith('--')) {
+					throw new Error('Не указана версия пакета после --pkg-version')
+				}
+				if (
+					!/^(\d+\.\d+\.\d+|latest|\^[\d.]+|~[\d.]+|\*|[\d.x]+)$/i.test(nextArg)
+				) {
+					throw new Error(`Недопустимый формат версии: ${nextArg}`)
+				}
+				config.version = nextArg
+				i++
+				break
 
-            case '--output':
-            case '-o':
-                if (!nextArg || nextArg.startsWith('--')) {
-                    throw new Error('Не указано имя файла после --output');
-                }
-                if (!nextArg.endsWith('.png')) {
-                    throw new Error('Файл должен иметь расширение .png');
-                }
-                config.outputImage = nextArg;
-                i++;
-                break;
+			case '--output':
+			case '-o':
+				if (!nextArg || nextArg.startsWith('--')) {
+					throw new Error('Не указано имя файла после --output')
+				}
+				if (!nextArg.endsWith('.png')) {
+					throw new Error('Файл должен иметь расширение .png')
+				}
+				config.outputImage = nextArg
+				i++
+				break
 
-            case '--ascii':
-            case '-a':
-                config.asciiTree = true;
-                break;
+			case '--ascii':
+			case '-a':
+				config.asciiTree = true
+				break
 
-            case '--depth':
-            case '-d':
-                if (!nextArg || nextArg.startsWith('--')) {
-                    throw new Error('Не указана максимальная глубина после --depth');
-                }
-                const depth = parseInt(nextArg, 10);
-                if (isNaN(depth) || depth < 1) {
-                    throw new Error(`Недопустимое значение глубины: ${nextArg}. Должно быть положительное число.`);
-                }
-                config.maxDepth = depth;
-                i++;
-                break;
+			case '--depth':
+			case '-d':
+				if (!nextArg || nextArg.startsWith('--')) {
+					throw new Error('Не указана максимальная глубина после --depth')
+				}
+				const depth = parseInt(nextArg, 10)
+				if (isNaN(depth) || depth < 1) {
+					throw new Error(
+						`Недопустимое значение глубины: ${nextArg}. Должно быть положительное число.`
+					)
+				}
+				config.maxDepth = depth
+				i++
+				break
 
-            case '--filter':
-            case '-f':
-                if (!nextArg || nextArg.startsWith('--')) {
-                    throw new Error('Не указана подстрока для фильтрации после --filter');
-                }
-                config.filterSubstring = nextArg;
-                i++;
-                break;
+			case '--filter':
+			case '-f':
+				if (!nextArg || nextArg.startsWith('--')) {
+					throw new Error('Не указана подстрока для фильтрации после --filter')
+				}
+				config.filterSubstring = nextArg
+				i++
+				break
 
-            case '--load-order':
-            case '-l':
-                config.loadOrder = true;
-                break;
+			case '--load-order':
+			case '-l':
+				config.loadOrder = true
+				break
 
-            case '--help':
-            case '-h':
-                printHelp();
-                process.exit(0);
-                break;
+			case '--help':
+			case '-h':
+				printHelp()
+				process.exit(0)
+				break
 
-            default:
-                throw new Error(`Неизвестный аргумент: ${arg}`);
-        }
-    }
+			default:
+				throw new Error(`Неизвестный аргумент: ${arg}`)
+		}
+	}
 
-    // Валидация обязательных параметров
-    if (!config.packageName) {
-        throw new Error('Не указан обязательный параметр --package');
-    }
+	// Валидация обязательных параметров
+	if (!config.packageName) {
+		throw new Error('Не указан обязательный параметр --package')
+	}
 
-    return config;
+	return config
 }
 
 function printHelp() {
-    console.log(`
+	console.log(`
 Инструмент визуализации графа зависимостей npm-пакетов
 
 Использование:
@@ -146,5 +152,5 @@ function printHelp() {
   node src/index.js -p lodash -V latest -a -d 2
   node src/index.js -p react -t -r test-repo.json
   node src/index.js --package axios --depth 3 --filter test
-    `);
+    `)
 }
