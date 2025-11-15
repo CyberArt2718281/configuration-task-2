@@ -5,16 +5,32 @@
 import https from 'https';
 import http from 'http';
 import { URL } from 'url';
+import { readFileSync } from 'fs';
 
 export class RegistryClient {
-    constructor(registryUrl) {
+    constructor(registryUrl, testMode = false) {
         this.registryUrl = registryUrl;
+        this.testMode = testMode;
+        this.testData = null;
+        
+        if (testMode) {
+            try {
+                const data = readFileSync(registryUrl, 'utf-8');
+                this.testData = JSON.parse(data);
+            } catch (error) {
+                throw new Error(`Не удалось загрузить тестовый репозиторий: ${error.message}`);
+            }
+        }
     }
 
     /**
-     * Получить информацию о пакете из npm registry
+     * Получить информацию о пакете из npm registry или тестового репозитория
      */
     async getPackageInfo(packageName, version = 'latest') {
+        if (this.testMode) {
+            return this.getTestPackageInfo(packageName, version);
+        }
+        
         const url = `${this.registryUrl}/${packageName}`;
         
         try {
@@ -41,6 +57,23 @@ export class RegistryClient {
         } catch (error) {
             throw new Error(`Не удалось получить информацию о пакете ${packageName}: ${error.message}`);
         }
+    }
+
+    /**
+     * Получить информацию о пакете из тестового репозитория
+     */
+    getTestPackageInfo(packageName, version = 'latest') {
+        if (!this.testData[packageName]) {
+            throw new Error(`Пакет ${packageName} не найден в тестовом репозитории`);
+        }
+
+        const packageData = this.testData[packageName];
+        
+        return {
+            name: packageName,
+            version: packageData.version,
+            dependencies: packageData.dependencies || {}
+        };
     }
 
     /**
