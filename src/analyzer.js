@@ -3,6 +3,7 @@
  */
 
 import { RegistryClient } from './registry.js';
+import { Visualizer } from './visualizer.js';
 
 export class DependencyAnalyzer {
     constructor(config) {
@@ -30,6 +31,9 @@ export class DependencyAnalyzer {
 
             // Выводим результаты
             this.printResults();
+
+            // Визуализация
+            await this.visualize();
         } catch (error) {
             throw new Error(`Ошибка анализа: ${error.message}`);
         }
@@ -205,5 +209,22 @@ export class DependencyAnalyzer {
         }
 
         return result;
+    }
+
+    /**
+     * Визуализация графа
+     */
+    async visualize() {
+        const visualizer = new Visualizer(this.graph, this.config);
+
+        // ASCII-дерево
+        if (this.config.asciiTree) {
+            visualizer.printASCIITree();
+        }
+
+        // PlantUML и PNG
+        if (this.graph.size > 0) {
+            await visualizer.generatePNG();
+        }
     }
 }
